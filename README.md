@@ -1,5 +1,7 @@
 # 📱 Egypt Phone Prices
 
+![Egypt Phone Prices](docs/assets/banner.svg)
+
 A production-ready system that scrapes, aggregates, and tracks smartphone prices from Egyptian retailers — with historical price tracking, brand/spec data from GSMArena, and a full Next.js frontend.
 
 ## Architecture

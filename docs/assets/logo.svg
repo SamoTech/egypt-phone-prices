@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" aria-label="Egypt Phone Prices">
+  <defs>
+    <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#080810" stroke="#ef4444" stroke-width="2"/>
+  <rect x="18" y="8"  width="28" height="44" rx="6" fill="none" stroke="url(#lg)" stroke-width="3"/>
+  <rect x="22" y="14" width="20" height="28" rx="3" fill="#1a1a2e"/>
+  <text x="32" y="30" font-family="monospace" font-size="7" fill="#ef4444" text-anchor="middle">EGP</text>
+  <text x="32" y="40" font-family="monospace" font-size="8" font-weight="bold" fill="#fbbf24" text-anchor="middle">9,999</text>
+  <circle cx="32" cy="48" r="3" fill="none" stroke="url(#lg)" stroke-width="2"/>
+</svg>

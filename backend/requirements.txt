@@ -8,12 +8,8 @@ asyncpg==0.30.0
 alembic==1.14.0
 psycopg2-binary==2.9.10
 
-# Scrapling - the real scraping library
-scrapling>=0.2.9
-# Required by Scrapling's StealthyFetcher browser/network backend.
-curl_cffi>=0.7.0
-# Browser engine imported by Scrapling StealthyFetcher.
-patchright>=1.64.4
+# Scrapling with the optional fetcher/browser dependencies used by app.scrapers.
+scrapling[fetchers]>=0.3.13
 playwright>=1.49.0
 
 # Task queue

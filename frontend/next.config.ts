@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   images: {
+    // Serve remote device images directly; avoid Vercel runtime transformations.
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: 'fdn2.gsmarena.com' },
       { protocol: 'https', hostname: '*.gsmarena.com' },

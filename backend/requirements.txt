@@ -12,6 +12,8 @@ psycopg2-binary==2.9.10
 scrapling>=0.2.9
 # Required by Scrapling's StealthyFetcher browser/network backend.
 curl_cffi>=0.7.0
+# Browser engine imported by Scrapling StealthyFetcher.
+patchright>=1.64.4
 playwright>=1.49.0
 
 # Task queue

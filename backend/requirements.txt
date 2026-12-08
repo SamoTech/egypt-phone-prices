@@ -10,6 +10,8 @@ psycopg2-binary==2.9.10
 
 # Scrapling - the real scraping library
 scrapling>=0.2.9
+# Required by Scrapling's StealthyFetcher browser/network backend.
+curl_cffi>=0.7.0
 playwright>=1.49.0
 
 # Task queue

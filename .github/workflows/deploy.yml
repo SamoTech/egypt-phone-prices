@@ -24,6 +24,8 @@ jobs:
           DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost/test
           REDIS_URL: redis://localhost:6379/0
           ADMIN_TOKEN: test-token
+          SUPABASE_URL: https://example.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: test-service-role-key
 
   # ─────────────────────────────────────────────────────────────
   deploy-backend:

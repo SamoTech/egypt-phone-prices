@@ -7,7 +7,7 @@ import logging
 from typing import Any
 
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
-from scrapling import StealthyFetcher, PlayWrightFetcher
+from scrapling.fetchers import StealthyFetcher, DynamicFetcher
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ class ScraplingBase:
     def __init__(self, proxy_list: list[str] | None = None):
         self.proxy_list = proxy_list or []
         self._fetcher = StealthyFetcher(auto_match=True)
-        self._pw_fetcher = PlayWrightFetcher(auto_match=True)
+        self._pw_fetcher = DynamicFetcher(auto_match=True)
 
     def _pick_proxy(self) -> str | None:
         return random.choice(self.proxy_list) if self.proxy_list else None

@@ -7,7 +7,7 @@ import logging
 from typing import Any
 
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
-from scrapling import StealthyFetcher, PlayWrightFetcher
+from scrapling.fetchers import StealthyFetcher, PlayWrightFetcher
 
 logger = logging.getLogger(__name__)
 

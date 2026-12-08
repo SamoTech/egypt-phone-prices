@@ -9,7 +9,7 @@ alembic==1.14.0
 psycopg2-binary==2.9.10
 
 # Scrapling with the optional fetcher/browser dependencies used by app.scrapers.
-scrapling[fetchers]>=0.3.13
+scrapling[fetchers]>=0.3.14,<0.5.0
 playwright>=1.49.0
 
 # Task queue

@@ -6,6 +6,7 @@ export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   const adminToken = process.env.ADMIN_TOKEN;
   const backendUrl =
+    process.env.BACKEND_URL ??
     process.env.BACKEND_INTERNAL_URL ??
     process.env.NEXT_PUBLIC_API_URL;
 

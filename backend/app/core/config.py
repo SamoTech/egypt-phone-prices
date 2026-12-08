@@ -15,11 +15,9 @@ class Settings(BaseSettings):
     # Redis (optional — graceful degradation if not set)
     REDIS_URL: str = "redis://localhost:6379/0"
 
-    # Admin
-    ADMIN_TOKEN: str = "dev-token"
-
-    # Cron
-    CRON_SECRET: str = "dev-cron-secret"
+    # Admin and scheduled jobs: fail closed unless secrets are configured.
+    ADMIN_TOKEN: str = ""
+    CRON_SECRET: str = ""
 
     # CORS
     CORS_ORIGINS: List[str] = ["*"]

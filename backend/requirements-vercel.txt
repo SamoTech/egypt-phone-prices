@@ -18,5 +18,5 @@ httpx==0.28.1
 rapidfuzz==3.11.0
 tenacity==9.0.0
 loguru==0.7.3
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 cachetools==5.5.0

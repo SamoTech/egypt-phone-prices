@@ -21,6 +21,6 @@ httpx==0.28.0
 pydantic-settings==2.6.1
 rapidFuzz==3.10.0
 tenacity==9.0.0
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 rich==13.9.4
 loguru>=0.7.2,<1.0

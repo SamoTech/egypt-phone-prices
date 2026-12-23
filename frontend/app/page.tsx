@@ -15,8 +15,7 @@ export default async function HomePage() {
           📱 Egypt Phone Prices
         </h1>
         <p className="text-lg text-gray-600 max-w-xl mx-auto">
-          Real-time smartphone prices from Jumia, Noon, B.Tech, and Amazon Egypt.
-          Updated daily.
+          Compare recorded smartphone prices in Egypt. Check each listing’s date and confirm today’s offer with the retailer.
         </p>
         <Link
           href="/devices"
@@ -27,8 +26,8 @@ export default async function HomePage() {
         </Link>
       </div>
 
-      {/* Latest Devices */}
-      <h2 className="text-2xl font-semibold mb-6">Latest Devices</h2>
+      {/* Browse devices */}
+      <h2 className="text-2xl font-semibold mb-6">Browse devices</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {data?.items.map((d) => <DeviceCard key={d.id} device={d} />) ?? (
           <p className="col-span-full text-gray-500">Could not load devices.</p>

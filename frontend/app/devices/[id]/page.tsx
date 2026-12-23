@@ -60,7 +60,7 @@ export default async function DeviceDetailPage({ params }: Props) {
           )}
           {bestPrice !== null && (
             <div className="inline-block bg-green-50 border border-green-200 rounded-xl px-5 py-3">
-              <p className="text-xs text-green-700 font-semibold uppercase tracking-wide">Best Price</p>
+              <p className="text-xs text-green-700 font-semibold uppercase tracking-wide">Lowest recorded price</p>
               <p className="text-2xl font-bold text-green-800">
                 {new Intl.NumberFormat('ar-EG', {
                   style: 'currency', currency: 'EGP', maximumFractionDigits: 0,
@@ -89,7 +89,8 @@ export default async function DeviceDetailPage({ params }: Props) {
 
       {/* Prices */}
       <section className="mb-10">
-        <h2 className="text-xl font-semibold mb-4">Current Prices</h2>
+        <h2 className="text-xl font-semibold mb-4">Recorded prices</h2>
+        <p className="mb-4 text-sm text-gray-600">Prices and availability reflect the dates shown. Check the retailer for current offers.</p>
         <PriceTable prices={prices as any} deviceName={device.name} />
       </section>
 

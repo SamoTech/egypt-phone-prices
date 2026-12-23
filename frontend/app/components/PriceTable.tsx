@@ -1,5 +1,5 @@
 'use client';
-import { ExternalLink, CheckCircle, XCircle, ShoppingCart } from 'lucide-react';
+import { ExternalLink, ShoppingCart } from 'lucide-react';
 import type { Price } from '../types';
 
 interface Props { prices: Price[]; deviceName: string }
@@ -49,7 +49,7 @@ export default function PriceTable({ prices, deviceName }: Props) {
     return (
       <div className="text-center py-10 text-gray-400">
         <ShoppingCart size={40} className="mx-auto mb-3 opacity-30" />
-        <p className="text-sm">No prices available yet. Check back after the next scrape.</p>
+        <p className="text-sm">No recorded prices are available for this device.</p>
       </div>
     );
   }
@@ -64,8 +64,8 @@ export default function PriceTable({ prices, deviceName }: Props) {
                          text-gray-500 uppercase tracking-wide">
             <th className="py-3 pr-4">Retailer</th>
             <th className="py-3 pr-4">Price</th>
-            <th className="py-3 pr-4">Stock</th>
-            <th className="py-3">Buy</th>
+            <th className="py-3 pr-4">Recorded on</th>
+            <th className="py-3">Retailer link</th>
           </tr>
         </thead>
         <tbody>
@@ -104,20 +104,19 @@ export default function PriceTable({ prices, deviceName }: Props) {
                     )}
                     {isBest && (
                       <span className="text-xs bg-green-100 text-green-700
-                                       px-1.5 py-0.5 rounded font-semibold">Best</span>
+                                       px-1.5 py-0.5 rounded font-semibold">Lowest recorded</span>
                     )}
                   </div>
                 </td>
 
                 <td className="py-3 pr-4">
-                  {p.in_stock
-                    ? <span className="inline-flex items-center gap-1 text-green-600 text-xs font-medium">
-                        <CheckCircle size={14} /> In Stock
-                      </span>
-                    : <span className="inline-flex items-center gap-1 text-red-400 text-xs">
-                        <XCircle size={14} /> Out
-                      </span>
-                  }
+                  {Number.isFinite(Date.parse(p.scraped_at)) ? (
+                    <time dateTime={p.scraped_at}>
+                      {new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'Africa/Cairo', day: 'numeric', month: 'short', year: 'numeric',
+                      }).format(new Date(p.scraped_at))}
+                    </time>
+                  ) : 'Date unknown'}
                 </td>
 
                 <td className="py-3">
@@ -129,7 +128,7 @@ export default function PriceTable({ prices, deviceName }: Props) {
                                bg-[#01696f] text-white text-xs font-semibold
                                hover:bg-[#0c4e54] transition-colors"
                   >
-                    Buy <ExternalLink size={11} />
+                    Check price <ExternalLink size={11} />
                   </a>
                 </td>
               </tr>

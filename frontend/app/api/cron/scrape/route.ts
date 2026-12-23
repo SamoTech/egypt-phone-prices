@@ -6,9 +6,7 @@ export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   const adminToken = process.env.ADMIN_TOKEN;
   const backendUrl =
-    process.env.BACKEND_URL ??
-    process.env.BACKEND_INTERNAL_URL ??
-    process.env.NEXT_PUBLIC_API_URL;
+    process.env.BACKEND_INTERNAL_URL ?? process.env.BACKEND_URL;
 
   // Never accept the literal "Bearer undefined" or use a localhost fallback in production.
   if (!cronSecret || request.headers.get('authorization') !== `Bearer ${cronSecret}`) {
@@ -22,8 +20,14 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const res = await fetch(`${backendUrl.replace(/\/$/, '')}/admin/trigger-scrape`, {
+    const target = new URL(backendUrl.replace(/\/$/, '') + '/admin/trigger-scrape');
+    if (target.origin === new URL(request.url).origin || target.protocol !== 'https:') {
+      return Response.json({ error: 'A separate HTTPS scraper backend is required' }, { status: 503 });
+    }
+    const res = await fetch(target, {
       method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(15000),
       headers: {
         Authorization: `Bearer ${adminToken}`,
         'Content-Type': 'application/json',
@@ -32,15 +36,14 @@ export async function GET(request: NextRequest) {
     });
 
     if (!res.ok) {
-      const body = await res.text();
-      console.error('[cron/scrape] Backend error:', res.status, body);
-      return Response.json({ error: body }, { status: 502 });
+      return Response.json({ error: 'Price refresh failed', upstreamStatus: res.status }, { status: 502 });
     }
-
     const data = await res.json();
-    return Response.json({ ok: true, ...data });
-  } catch (err) {
-    console.error('[cron/scrape] Fetch failed:', err);
-    return Response.json({ error: String(err) }, { status: 500 });
+    if (data?.queued !== true) {
+      return Response.json({ error: 'Price refresh was not queued' }, { status: 502 });
+    }
+    return Response.json({ ok: true, queued: true });
+  } catch {
+    return Response.json({ error: 'Price refresh backend unavailable' }, { status: 502 });
   }
 }
